@@ -1,1 +1,32 @@
-/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+
+:root {
+  --background: #10111b;
+  --surface: #1b1d2b;
+  --card: #222437;
+  --orange: #ff9d00;
+  --yellow: #ffca45;
+  --text: #ffffff;
+  --muted: #b7b9c9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+button, input {
+  font-family: inherit;
+}

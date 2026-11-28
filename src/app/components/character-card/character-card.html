@@ -1,0 +1,52 @@
+
+<article class="character-card">
+
+  <div class="character-image">
+    <img
+      [src]="character.image"
+      [alt]="character.name"
+      loading="lazy"
+    >
+    <span class="character-number">#{{ character.id }}</span>
+  </div>
+
+  <div class="character-info">
+
+    <h2>{{ character.name }}</h2>
+
+    <div class="character-tag">
+      {{ character.race }}
+    </div>
+
+    <div class="character-data">
+      <div>
+        <span>Género</span>
+        <strong>{{ character.gender }}</strong>
+      </div>
+
+      <div>
+        <span>Nivel de Ki</span>
+        <strong>{{ character.ki }}</strong>
+      </div>
+
+      <div>
+        <span>Afiliación</span>
+        <strong>{{ character.affiliation || 'No disponible' }}</strong>
+      </div>
+    </div>
+<br>
+
+    <button class="details-button" (click)="toggleDetails()">
+      {{ showDetails ? 'Ocultar información' : 'Ver descripción' }}
+    </button>
+<br>
+    @if (showDetails) {
+  <div class="character-description">
+    <h3>Sobre {{ character.name }}</h3>
+    <p>
+      {{ character.description || 'No hay descripción disponible.' }}
+    </p>
+  </div>
+}
+  </div>
+</article>

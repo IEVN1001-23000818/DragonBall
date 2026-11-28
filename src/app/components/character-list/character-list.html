@@ -1,0 +1,47 @@
+
+<section class="characters-container" id="personajes">
+
+  <div class="section-heading">
+    <div>
+      <span class="section-tag">CONOCE A TUS FAVORITOS</span>
+      <h1>Personajes <span>Dragon Ball</span></h1>
+      <p>Encuentra y descubre a los guerreros del universo.</p>
+    </div>
+  </div>
+
+  <div class="search-container">
+    <span class="search-icon">⌕</span>
+
+    <input
+      type="text"
+      placeholder="Buscar personaje por nombre..."
+      [value]="searchTerm"
+      (input)="searchTerm = $any($event.target).value"
+    >
+  </div>
+
+  @if (loading) {
+    <p class="message">Cargando personajes...</p>
+  }
+
+  @if (!loading && filteredCharacters.length > 0) {
+    <p class="results-count">
+      Personajes encontrados: {{ filteredCharacters.length }}
+    </p>
+
+    <div class="characters-grid">
+      @for (character of filteredCharacters; track character.id) {
+        <app-character-card [character]="character" />
+      }
+    </div>
+  }
+
+  @if (!loading && filteredCharacters.length === 0) {
+    <div class="empty-message">
+      <span>🐉</span>
+      <h2>No encontramos personajes</h2>
+      <p>Intenta buscar con otro nombre.</p>
+    </div>
+  }
+
+</section>
